@@ -1,0 +1,267 @@
+# ============================================
+# Node.js & NPM
+# ============================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# ============================================
+# Environment Variables & Secrets
+# ============================================
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+.env.*.local
+
+# API Keys (extra safety)
+*.key
+*.pem
+secrets/
+config/secrets.json
+
+# ============================================
+# TypeScript
+# ============================================
+*.tsbuildinfo
+dist/
+build/
+out/
+*.js.map
+*.d.ts.map
+
+# TypeScript cache
+*.tsbuildinfo
+.tscache/
+
+# ============================================
+# Build outputs
+# ============================================
+dist/
+build/
+out/
+compiled/
+lib/
+coverage/
+
+# ============================================
+# Testing
+# ============================================
+coverage/
+*.lcov
+.nyc_output/
+.jest/
+
+# Test files (if you want to exclude)
+# *.test.ts
+# *.spec.ts
+
+# ============================================
+# IDEs & Editors
+# ============================================
+
+# VS Code
+.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# JetBrains (WebStorm, IntelliJ IDEA)
+.idea/
+*.iml
+*.iws
+*.ipr
+.idea_modules/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+
+# ============================================
+# Operating System
+# ============================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# ============================================
+# Logs
+# ============================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Runtime logs
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# ============================================
+# MongoDB & Database
+# ============================================
+# Local MongoDB data (if running locally)
+data/
+mongodb-data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Database dumps
+*.dump
+*.sql
+*.bak
+
+# ============================================
+# Temporary Files
+# ============================================
+tmp/
+temp/
+*.tmp
+*.temp
+.cache/
+.temp/
+
+# ============================================
+# Package Manager Locks (optional - comment out if needed)
+# ============================================
+# Uncomment if you want to ignore lock files
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# ============================================
+# Documentation (optional)
+# ============================================
+# Uncomment if you don't want to track generated docs
+# docs/generated/
+# .docusaurus/
+
+# ============================================
+# Deployment & CI/CD
+# ============================================
+.vercel
+.netlify
+.firebase/
+.serverless/
+
+# Docker
+*.dockerignore
+docker-compose.override.yml
+
+# ============================================
+# Misc
+# ============================================
+.eslintcache
+.stylelintcache
+.npm/
+.yarn/
+.pnp.*
+.yarn-integrity
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Microbundle cache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# Optional REPL history
+.node_repl_history
+
+# ============================================
+# Project Specific
+# ============================================
+# Add any project-specific ignores here
+
+# Backup files
+*.backup
+*.bak
+*.old
+
+# Archive files
+*.zip
+*.tar
+*.gz
+*.rar
+*.7z
+
+# Large files (models, datasets) - if applicable
+# models/
+# datasets/
+# data/raw/
+
+# ============================================
+# Security & Sensitive Data
+# ============================================
+# MongoDB connection strings (backup check)
+*mongodb*uri*.txt
+*connection*string*.txt
+
+# OpenAI API keys (backup check)
+*openai*key*.txt
+*api*key*.txt
+
+# Certificate files
+*.cer
+*.crt
+*.der
+*.p12
+*.pfx
+
+# ============================================
+# Optional: Dependency Directories
+# ============================================
+# jspm_packages/
+# typings/
+# bower_components/
+
+# ============================================
+# END OF .gitignore
+# ============================================
