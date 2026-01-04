@@ -11,6 +11,7 @@ import { callAgentStream } from "./agent";
 const app: Express = express();
 // Import CORS middleware for handling cross-origin requests
 import cors from "cors";
+import { callNotesAgent, callNotesAgentStream } from "./notesAgent";
 // Enable CORS for all routes (allows frontend to call this API)
 app.use(cors());
 // Enable JSON parsing for incoming requests (req.body will contain parsed JSON)
@@ -106,6 +107,49 @@ async function startServer() {
       }
     });
 
+    // app.post("/notes/query", async (req: Request, res: Response) => {
+    //   const { message } = req.body;
+    //   const threadId = Date.now().toString();
+
+    //   res.setHeader("Content-Type", "text/event-stream");
+    //   res.setHeader("Cache-Control", "no-cache");
+    //   res.setHeader("Connection", "keep-alive");
+    //   res.flushHeaders();
+
+    //   try {
+    //     await callNotesAgentStream(
+    //       client,
+    //       message,
+    //       threadId,
+    //       (token: string) => {
+    //         if (token && token.trim().length > 0) {
+    //           res.write(`data: ${JSON.stringify({ token })}\n\n`);
+    //         }
+    //       }
+    //     );
+
+    //     res.write(`data: ${JSON.stringify({ done: true, threadId })}\n\n`);
+    //     res.end();
+    //   } catch (error) {
+    //     console.error("Notes streaming error:", error);
+    //     res.write(`data: ${JSON.stringify({ error: "Streaming failed" })}\n\n`);
+    //     res.end();
+    //   }
+    // });
+    app.post("/notes/query", async (req: Request, res: Response) => {
+      const { message } = req.body;
+      const threadId = Date.now().toString();
+
+      try {
+        const response = await callNotesAgent(client, message, threadId);
+
+        res.json({ threadId, response });
+      } catch (error) {
+        console.error("Notes query error:", error);
+        res.status(500).json({ error: "Internal server error" });
+      }
+    });
+
     app.post("/chat/:threadId", async (req: Request, res: Response) => {
       const { threadId } = req.params;
       const { message } = req.body;
@@ -136,23 +180,48 @@ async function startServer() {
       }
     });
 
-    // app.get("/chat/:threadId", async (req: Request, res: Response) => {
+    // app.post("/notes/query/:threadId", async (req: Request, res: Response) => {
     //   const { threadId } = req.params;
+    //   const { message } = req.body;
+
+    //   res.setHeader("Content-Type", "text/event-stream");
+    //   res.setHeader("Cache-Control", "no-cache");
+    //   res.setHeader("Connection", "keep-alive");
+    //   res.flushHeaders();
 
     //   try {
-    //     const messages = await getConversationMessagesRecommended(
+    //     await callNotesAgentStream(
     //       client,
-    //       threadId
+    //       message,
+    //       threadId,
+    //       (token: string) => {
+    //         if (token && token.trim().length > 0) {
+    //           res.write(`data: ${JSON.stringify({ token })}\n\n`);
+    //         }
+    //       }
     //     );
 
-    //     res.json(messages);
+    //     res.write(`data: ${JSON.stringify({ done: true })}\n\n`);
+    //     res.end();
     //   } catch (error) {
-    //     // Log any errors that occur during agent execution
-    //     console.error("Error in getting chat history:", error);
-    //     // Send error response with 500 status code
-    //     res.status(500).json({ error: "Internal server error" });
+    //     console.error("Notes streaming error:", error);
+    //     res.write(`data: ${JSON.stringify({ error: "Streaming failed" })}\n\n`);
+    //     res.end();
     //   }
     // });
+    app.post("/notes/query/:threadId", async (req: Request, res: Response) => {
+      const { threadId } = req.params;
+      const { message } = req.body;
+
+      try {
+        const response = await callNotesAgent(client, message, threadId);
+
+        res.json({ threadId, response });
+      } catch (error) {
+        console.error("Notes query error:", error);
+        res.status(500).json({ error: "Internal server error" });
+      }
+    });
 
     // Get port from environment variable or default to 8000
     const PORT = process.env.PORT || 8000;
